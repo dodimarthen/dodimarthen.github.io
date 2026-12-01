@@ -11,7 +11,7 @@ export const profile = {
   timeZone: 'Asia/Jakarta',
   email: 'dodimarthen.sit@gmail.com',
   whatsapp: '6281343043663', // format internasional, tanpa + dan spasi
-  cvUrl: '/Resume_DodyMarthen.pdf', // taruh file CV di folder public/
+  cvUrl: '/Resume_DodyMarthen.pdf',
   socials: [
     { label: 'GitHub', url: 'https://github.com/dodimarthen' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dody-marthen-0483a3366/' },
