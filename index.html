@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DodyMarthen — Web Developer</title>
+    <meta name="description" content="Freelance web developer portfolio." />
+
+    <!-- Warna dasar langsung dipasang, sebelum CSS utama selesai dimuat -->
+    <style>
+      html { background: #eef8ff; }
+      html.dark { background: #0a0a0a; color-scheme: dark; }
+    </style>
+
+    <!-- Pasang tema sebelum halaman tampil, supaya tidak berkedip -->
+    <script>
+      try {
+        const saved = localStorage.getItem('theme')
+        const prefersLight = matchMedia('(prefers-color-scheme: light)').matches
+        const theme = saved || (prefersLight ? 'light' : 'dark')
+        if (theme === 'dark') document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

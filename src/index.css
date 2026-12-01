@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#eef8ff] text-neutral-900 antialiased;
+  @apply dark:bg-[#0a0a0a] dark:text-white;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(5%, -4%) scale(1.03);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+.animate-drift {
+  animation: drift 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Awan bergerak dari kiri ke kanan */
+@keyframes cloud {
+  from {
+    transform: translateX(-45vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+.animate-cloud {
+  animation: cloud linear infinite;
+  will-change: transform;
+}
+
+/* ---------- Transisi tema: lingkaran dari JS, tanpa crossfade bawaan ---------- */
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Transisi bahasa: teks memudar halus, background diam ---------- */
+html[data-vt="lang"] .site-bg {
+  view-transition-name: site-bg;
+}
+
+html[data-vt="lang"]::view-transition-group(site-bg),
+html[data-vt="lang"]::view-transition-old(site-bg),
+html[data-vt="lang"]::view-transition-new(site-bg) {
+  animation: none;
+}
+
+html[data-vt="lang"]::view-transition-old(root) {
+  animation: vt-fade-out 220ms ease-out both;
+}
+
+html[data-vt="lang"]::view-transition-new(root) {
+  animation: vt-fade-in 360ms 60ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+
+/* Garis bawah yang "tergambar" dari kiri saat disorot */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.15em;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.group:hover > .link-underline::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-drift,
+  .animate-cloud {
+    animation: none;
+  }
+}
